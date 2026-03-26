@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Support Initiative 2026 — Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--navy: #0f1f3d; --gold: #b8922a; --gold-light: #d4aa4a;
+--cream: #faf8f3; --warm-white: #fffefb;
+--muted: #6b7280; --border: #ddd8cc; --text: #1a1a2e;
+}
+body {
+background: var(--cream);
+font-family: 'DM Sans', sans-serif;
+color: var(--text);
+min-height: 100vh;
+display: flex; flex-direction: column; align-items: center;
+padding: 40px 16px 80px;
+}
+body::before {
+content: ''; position: fixed; inset: 0;
+background-image:
+radial-gradient(ellipse at 20% 10%, rgba(184,146,42,0.07) 0%, transparent 55%),
+radial-gradient(ellipse at 80% 90%, rgba(15,31,61,0.06) 0%, transparent 55%);
+pointer-events: none; z-index: 0;
+}
+.wrapper {
+position: relative; z-index: 1; width: 100%; max-width: 680px;
+animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* HEADER */
+.header-card { border-radius: 16px 16px 0 0; overflow: hidden; }
+.banner-wrap { position: relative; width: 100%; max-height: 220px; overflow: hidden; }
+.banner-img { width: 100%; display: block; object-fit: cover; height: 220px; filter: brightness(0.55) saturate(1.2); }
+.banner-overlay {
+position: absolute; inset: 0;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+background: linear-gradient(180deg, rgba(10,20,50,0.3), rgba(10,20,50,0.55));
+}
+.globe-icon { margin-bottom: 8px; filter: drop-shadow(0 0 12px rgba(184,146,42,0.6)); }
+.banner-lines { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.banner-lines span { display: block; width: 50px; height: 1px; }
+.banner-lines span:first-child { background: linear-gradient(90deg, transparent, #b8922a); }
+.banner-lines span:last-child { background: linear-gradient(90deg, #b8922a, transparent); }
+.banner-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(15px, 3.5vw, 24px); font-weight: 700; color: #fff;
+letter-spacing: 0.08em; text-align: center; text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+.banner-title em { font-style: normal; color: #d4aa4a; }
+.header-body { background: var(--navy); padding: 22px 40px 26px; border-bottom: 3px solid var(--gold); }
+.badge {
+display: inline-flex; align-items: center; gap: 7px;
+background: rgba(184,146,42,0.15); border: 1px solid rgba(184,146,42,0.35);
+border-radius: 20px; padding: 5px 14px; font-size: 11px; font-weight: 500;
+letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 12px;
+}
+.badge::before {
+content: ''; width: 6px; height: 6px;
+background: var(--gold); border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0%,100% { opacity:1; transform:scale(1); }
+50% { opacity:0.5; transform:scale(0.85); }
+}
+.divider-line { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 10px 0 12px; opacity: 0.35; }
+.header-body p { font-size: 13px; line-height: 1.75; color: rgba(255,255,255,0.65); font-weight: 300; }
+/* FORM CARD */
+.form-card {
+background: var(--warm-white); border-radius: 0 0 16px 16px;
+padding: 34px 40px 42px;
+box-shadow: 0 20px 60px rgba(15,31,61,0.1), 0 4px 16px rgba(15,31,61,0.06);
+}
+/* PROGRESS */
+.progress-wrap { margin-bottom: 26px; }
+.progress-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.progress-step { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.4s; }
+.progress-step.done { background: var(--gold); }
+.progress-step.active { background: var(--gold-light); }
+.progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.progress-title { font-weight: 500; color: var(--navy); }
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+.section-heading {
+font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600;
+color: var(--navy); border-bottom: 1px solid var(--border);
+padding-bottom: 8px; margin: 0 0 20px;
+}
+/* FIELDS */
+.field-group { margin-bottom: 18px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+label { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+label .req { color: var(--gold); margin-left: 2px; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="number"], input[type="date"], select, textarea {
+width: 100%; padding: 11px 13px;
+border: 1.5px solid var(--border); border-radius: 9px;
+font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+outline: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,146,42,0.12);
+}
+input::placeholder, textarea::placeholder { color: #bbb; }
+select {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+background-repeat: no-repeat; background-position: right 13px center;
+padding-right: 36px; cursor: pointer;
+}
+textarea { resize: vertical; min-height: 85px; }
+.hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+/* RADIO / CHECK */
+.radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-item, .check-item {
+display: flex; align-items: flex-start; gap: 10px;
+padding: 10px 13px; border: 1.5px solid var(--border);
+border-radius: 9px; cursor: pointer; font-size: 13.5px;
+transition: border-color 0.2s, background 0.2s; line-height: 1.4;
+}
+.radio-item:hover, .check-item:hover { border-color: var(--gold); background: rgba(184,146,42,0.03); }
+.radio-item input, .check-item input { margin-top: 2px; width: 15px; height: 15px; accent-color: var(--gold); flex-shrink: 0; }
+/* BUTTONS */
+.btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; gap: 12px; flex-wrap: wrap; }
+.btn {
+display: inline-flex; align-items: center; gap: 8px;
+padding: 12px 26px; border-radius: 10px;
+font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+cursor: pointer; border: none; transition: all 0.2s; letter-spacing: 0.03em;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #162c52; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(15,31,61,0.2); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-submit { background: linear-gradient(135deg, var(--gold), #8a6a1a); color: #fff; }
+.btn-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(184,146,42,0.35); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+/* CONFIRMATION */
+.confirm-page { display: none; text-align: center; padding: 16px 0 8px; }
+.confirm-page.active { display: block; }
+.confirm-icon {
+width: 70px; height: 70px; background: rgba(26,122,74,0.1);
+border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+}
+.confirm-page h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 12px; }
+.confirm-page p { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 440px; margin: 0 auto 20px; }
+.confirm-ref {
+display: inline-block; background: rgba(184,146,42,0.1);
+border: 1px solid rgba(184,146,42,0.3); border-radius: 8px;
+padding: 10px 20px; font-size: 13px; color: var(--gold);
+font-weight: 500; letter-spacing: 0.05em; margin-bottom: 16px;
+}
+/* FOOTER */
+.footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+/* TOAST */
+.toast {
+position: fixed; bottom: 24px; left: 50%;
+transform: translateX(-50%) translateY(60px);
+background: var(--navy); color: #fff; padding: 11px 22px;
+border-radius: 10px; font-size: 13px; z-index: 9999;
+transition: transform 0.3s; pointer-events: none;
+box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.error { background: #c0392b; }
+@media (max-width: 520px) {
+.header-body, .form-card { padding: 18px 18px; }
+.field-row { grid-template-columns: 1fr; }
+.btn-row { flex-direction: column-reverse; align-items: stretch; }
+.btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<!-- HEADER -->
+<div class="header-card">
+<div class="banner-wrap">
+<img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg"
+alt="Banner" class="banner-img"/>
+<div class="banner-overlay">
+<div class="globe-icon">
+<svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+<circle cx="32" cy="32" r="22" stroke="#b8922a" stroke-width="2"/>
+<ellipse cx="32" cy="32" rx="10" ry="22" stroke="#b8922a" stroke-width="2"/>
+<line x1="10" y1="32" x2="54" y2="32" stroke="#b8922a" stroke-width="2"/>
+<line x1="14" y1="20" x2="50" y2="20" stroke="#b8922a" stroke-width="1.2"/>
+<line x1="14" y1="44" x2="50" y2="44" stroke="#b8922a" stroke-width="1.2"/>
+<ellipse cx="32" cy="32" rx="28" ry="8" stroke="#d4aa4a" stroke-width="1.5" stroke-dasharray="3 2" transform="rotate(-20 32 32)"/>
+</svg>
+</div>
+<div class="banner-lines"><span></span><span></span></div>
+<div class="banner-title">GLOBAL SUPPORT INITIATIVE <em>2026</em></div>
+</div>
+</div>
+<div class="header-body">
+<div class="badge">Official Application · 2026</div>
+<div class="divider-line"></div>
+<p>The Global Support Initiative 2026 Program supports individuals and small businesses through structured financial assistance. Complete this form accurately — approved applicants will receive further instructions via email.</p>
+</div>
+</div>
+<!-- FORM CARD -->
+<div class="form-card">
+<div class="progress-wrap">
+<div class="progress-bar">
+<div class="progress-step active" id="ps1"></div>
+<div class="progress-step" id="ps2"></div>
+<div class="progress-step" id="ps3"></div>
+<div class="progress-step" id="ps4"></div>
+</div>
+<div class="progress-info">
+<span class="progress-title" id="pageTitle">Step 1 of 4 — Personal Information</span>
+<span id="pageNum">1 / 4</span>
+</div>
+</div>
+<form id="gsi-form" novalidate>
+<!-- PAGE 1: Personal Info -->
+<div class="page active" id="page1">
+<div class="section-heading">Personal Information</div>
+<div class="field-row">
+<div class="field-group">
+<label>First Name <span class="req">*</span></label>
+<input type="text" name="first_name" placeholder="John" required/>
+</div>
+<div class="field-group">
+<label>Last Name <span class="req">*</span></label>
+<input type="text" name="last_name" placeholder="Doe" required/>
+</div>
+</div>
+<div class="field-group">
+<label>Email Address <span class="req">*</span></label>
+<input type="email" name="applicant_email" placeholder="you@example.com" required/>
+<p class="hint">Application updates will be sent to this address.</p>
+</div>
+<div class="field-group">
+<label>Phone Number <span class="req">*</span></label>
+<input type="tel" name="phone" placeholder="+1 (555) 000-0000" required/>
+</div>
+<div class="field-row">
+<div class="field-group">
+<label>Country <span class="req">*</span></label>
+<select name="country" required>
+<option value="">— Select —</option>
+<option>United States</option><option>United Kingdom</option>
+<option>Canada</option><option>Australia</option>
+<option>Nigeria</option><option>Ghana</option>
+<option>South Africa</option><option>Kenya</option>
+<option>India</option><option>Germany</option>
+<option>France</option><option>Other</option>
+</select>
+</div>
+<div class="field-group">
+<label>Date of Birth <span class="req">*</span></label>
+<input type="date" name="dob" required/>
+</div>
+</div>
+<div class="field-group">
+<label>Are you applying as: <span class="req">*</span></label>
+<div class="radio-group">
+<label class="radio-item"><input type="radio" name="applicant_type" value="Individual" required/> Individual</label>
+<label class="radio-item"><input type="radio" name="applicant_type" value="Small Business Owner"/> Small Business Owner</label>
+<label class="radio-item"><input type="radio" name="applicant_type" value="Non-Profit Organization"/> Non-Profit Organization</label>
+</div>
+</div>
+</div>
+<!-- PAGE 2: Financial Need -->
+<div class="page" id="page2">
+<div class="section-heading">Financial Need</div>
+<div class="field-group">
+<label>Purpose of Application <span class="req">*</span></label>
+<div class="radio-group">
+<label class="radio-item"><input type="radio" name="purpose" value="Start a new business" required/> Start a new business</label>
+<label class="radio-item"><input type="radio" name="purpose" value="Expand existing business"/> Expand existing business</label>
+<label class="radio-item"><input type="radio" name="purpose" value="Personal financial relief"/> Personal financial relief</label>
+<label class="radio-item"><input type="radio" name="purpose" value="Education or skill development"/> Education or skill development</label>
+<label class="radio-item"><input type="radio" name="purpose" value="Other"/> Other</label>
+</div>
+</div>
+<div class="field-group">
+<label>Amount Requested (USD) <span class="req">*</span></label>
+<select name="amount_requested" required>
+<option value="">— Select range —</option>
+<option>$500 – $1,000</option>
+<option>$1,001 – $5,000</option>
+<option>$5,001 – $10,000</option>
+<option>$10,001 – $25,000</option>
+<option>$25,001 – $50,000</option>
+<option>Above $50,000</option>
+</select>
+</div>
+<div class="field-group">
+<label>Annual Income (USD equivalent) <span class="req">*</span></label>
+<select name="annual_income" required>
+<option value="">— Select range —</option>
+<option>Below $5,000</option>
+<option>$5,000 – $15,000</option>
+<option>$15,001 – $30,000</option>
+<option>$30,001 – $60,000</option>
+<option>Above $60,000</option>
+</select>
+</div>
+<div class="field-group">
+<label>Are you willing to repay the funding if required? <span class="req">*</span></label>
+<div class="radio-group">
+<label class="radio-item"><input type="radio" name="repayment" value="Yes, fully committed" required/> Yes, fully committed</label>
+<label class="radio-item"><input type="radio" name="repayment" value="Yes, under favorable terms"/> Yes, under favorable terms</label>
+<label class="radio-item"><input type="radio" name="repayment" value="Requesting a grant (no repayment)"/> Requesting a grant (no repayment)</label>
+</div>
+</div>
+</div>
+<!-- PAGE 3: About Your Project -->
+<div class="page" id="page3">
+<div class="section-heading">About Your Project / Situation</div>
+<div class="field-group">
+<label>Industry / Sector <span class="req">*</span></label>
+<select name="industry" required>
+<option value="">— Select —</option>
+<option>Agriculture</option><option>Technology</option>
+<option>Healthcare</option><option>Education</option>
+<option>Retail / Trade</option><option>Manufacturing</option>
+<option>Food & Hospitality</option><option>Transport</option>
+<option>Finance</option><option>Other</option>
+</select>
+</div>
+<div class="field-group">
+<label>Describe what you need the support for <span class="req">*</span></label>
+<textarea name="description" placeholder="Explain your situation and how the funds will be used..." required></textarea>
+</div>
+<div class="field-group">
+<label>What challenges are you currently facing? <span class="req">*</span></label>
+<textarea name="challenges" placeholder="Describe the main obstacles you are experiencing..." required></textarea>
+</div>
+<div class="field-group">
+<label>How did you hear about this program? <span class="req">*</span></label>
+<select name="referral_source" required>
+<option value="">— Select —</option>
+<option>Social Media</option>
+<option>Friend / Family</option>
+<option>Website / Online Search</option>
+<option>Email</option>
+<option>Community / NGO</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<!-- PAGE 4: Declaration -->
+<div class="page" id="page4">
+<div class="section-heading">Declaration &amp; Agreement</div>
+<div class="field-group">
+<label>Additional Comments (Optional)</label>
+<textarea name="comments" placeholder="Any additional information for the review committee..."></textarea>
+</div>
+<div class="field-group">
+<label>I confirm that: <span class="req">*</span></label>
+<div class="check-group">
+<label class="check-item"><input type="checkbox" name="confirm1" required/> All information provided is true and accurate to the best of my knowledge.</label>
+<label class="check-item"><input type="checkbox" name="confirm2" required/> I understand false information may result in disqualification.</label>
+<label class="check-item"><input type="checkbox" name="confirm3" required/> I agree to the terms and conditions of the Global Support Initiative 2026.</label>
+<label class="check-item"><input type="checkbox" name="confirm4" required/> I consent to my data being processed for this application review.</label>
+</div>
+</div>
+<div class="field-group">
+<label>Digital Signature — Type Full Name <span class="req">*</span></label>
+<input type="text" name="signature" placeholder="Your full legal name" required/>
+<p class="hint">Typing your name confirms this as your digital signature.</p>
+</div>
+</div>
+<!-- NAV BUTTONS -->
+<div class="btn-row">
+<button type="button" class="btn btn-ghost" id="btnBack" onclick="changePage(-1)" style="display:none;">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M6.5 3.5L3 7l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Back
+</button>
+<span></span>
+<button type="button" class="btn btn-primary" id="btnNext" onclick="changePage(1)">
+Next
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button type="submit" class="btn btn-submit" id="btnSubmit" style="display:none;">
+Submit Application
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+</div>
+</form>
+<!-- CONFIRMATION -->
+<div class="confirm-page" id="confirmPage">
+<div class="confirm-icon">
+<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+<path d="M6 16l7 7 13-13" stroke="#1a7a4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h2>Application Submitted!</h2>
+<p>Thank you for applying to the Global Support Initiative 2026 Program. Your application has been received and is now under review. You will be contacted via email with further instructions within <strong>5–10 business days</strong>.</p>
+<div class="confirm-ref" id="refNumber">Reference: GSI-2026-000000</div>
+<p style="font-size:13px;">Please save your reference number for any follow-up inquiries.</p>
+</div>
+</div>
+<div class="footer">🔒 Encrypted & secure &nbsp;·&nbsp; Global Support Initiative © 2026</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+emailjs.init("bnjLu8LcMqM4c5WVZ");
+let currentPage = 1;
+const totalPages = 4;
+const pageTitles = [
+"Personal Information",
+"Financial Need",
+"About Your Project",
+"Declaration & Agreement"
+];
+function updateProgress() {
+for (let i = 1; i <= totalPages; i++) {
+const s = document.getElementById('ps' + i);
+s.className = 'progress-step';
+if (i < currentPage) s.classList.add('done');
+else if (i === currentPage) s.classList.add('active');
+}
+document.getElementById('pageTitle').textContent = `Step ${currentPage} of ${totalPages} — ${pageTitles[currentPage-1]}`;
+document.getElementById('pageNum').textContent = `${currentPage} / ${totalPages}`;
+document.getElementById('btnBack').style.display = currentPage > 1 ? 'inline-flex' : 'none';
+document.getElementById('btnNext').style.display = currentPage < totalPages ? 'inline-flex' : 'none';
+document.getElementById('btnSubmit').style.display = currentPage === totalPages ? 'inline-flex' : 'none';
+}
+function validatePage(p) {
+const pg = document.getElementById('page' + p);
+let valid = true;
+// Text/email/tel/select/textarea
+pg.querySelectorAll('input[required]:not([type=radio]):not([type=checkbox]), select[required], textarea[required]').forEach(el => {
+if (!el.value.trim()) {
+el.style.borderColor = '#c0392b';
+el.addEventListener('input', () => el.style.borderColor = '', {once:true});
+valid = false;
+} else { el.style.borderColor = ''; }
+});
+// Radio groups
+const radioNames = [...new Set([...pg.querySelectorAll('input[type=radio][required]')].map(r => r.name))];
+radioNames.forEach(name => {
+const group = pg.querySelectorAll(`input[name="${name}"]`);
+const checked = [...group].some(r => r.checked);
+const container = group[0].closest('.radio-group');
+if (!checked) { container.style.outline = '2px solid #c0392b'; container.style.borderRadius = '9px'; valid = false; }
+else { container.style.outline = 'none'; }
+});
+// Checkboxes
+pg.querySelectorAll('input[type=checkbox][required]').forEach(cb => {
+if (!cb.checked) {
+cb.parentElement.style.borderColor = '#c0392b';
+cb.addEventListener('change', () => cb.parentElement.style.borderColor = '', {once:true});
+valid = false;
+}
+});
+if (!valid) showToast('Please complete all required fields.', true);
+return valid;
+}
+function changePage(dir) {
+if (dir === 1 && !validatePage(currentPage)) return;
+document.getElementById('page' + currentPage).classList.remove('active');
+currentPage += dir;
+document.getElementById('page' + currentPage).classList.add('active');
+updateProgress();
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function showToast(msg, isError = false) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.className = 'toast' + (isError ? ' error' : '');
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 3500);
+}
+document.getElementById('gsi-form').addEventListener('submit', function(e) {
+e.preventDefault();
+if (!validatePage(4)) return;
+const btn = document.getElementById('btnSubmit');
+btn.disabled = true;
+btn.textContent = 'Submitting...';
+const form = document.getElementById('gsi-form');
+const get = name => {
+const el = form.querySelector(`[name="${name}"]`);
+if (!el) return '';
+if (el.type === 'radio') {
+const checked = form.querySelector(`[name="${name}"]:checked`);
+return checked ? checked.value : '';
+}
+return el.value || '';
+};
+const refNum = 'GSI-2026-' + Math.floor(100000 + Math.random() * 900000);
+const today = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'long', year:'numeric'});
+const params = {
+ref_number: refNum,
+submission_date: today,
+first_name: get('first_name'),
+last_name: get('last_name'),
+applicant_email: get('applicant_email'),
+phone: get('phone'),
+country: get('country'),
+dob: get('dob'),
+applicant_type: get('applicant_type'),
+purpose: get('purpose'),
+amount_requested: get('amount_requested'),
+annual_income: get('annual_income'),
+repayment: get('repayment'),
+industry: get('industry'),
+description: get('description'),
+challenges: get('challenges'),
+referral_source: get('referral_source'),
+comments: get('comments') || 'None',
+signature: get('signature'),
+};
+emailjs.send('service_gp6jpb9', 'template_9ywrs6i', params)
+.then(() => {
+document.getElementById('gsi-form').style.display = 'none';
+document.querySelector('.progress-wrap').style.display = 'none';
+document.getElementById('refNumber').textContent = 'Reference: ' + refNum;
+document.getElementById('confirmPage').classList.add('active');
+showToast('Application submitted successfully ✓');
+})
+.catch(err => {
+console.error(err);
+btn.disabled = false;
+btn.textContent = 'Submit Application';
+showToast('Submission failed. Please try again.', true);
+});
+});
+updateProgress();
+</script>
+</body>
+</html>

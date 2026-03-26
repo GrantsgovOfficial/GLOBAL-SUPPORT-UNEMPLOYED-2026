@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Support Initiative 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--navy: #0f1f3d;
+--navy2: #142240;
+--gold: #b8922a;
+--gold-light: #d4aa4a;
+--cream: #faf8f3;
+--muted: rgba(255,255,255,0.5);
+}
+body {
+font-family: 'DM Sans', sans-serif;
+background: var(--navy);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+padding: 32px 16px 60px;
+position: relative;
+}
+body::before {
+content: '';
+position: fixed; inset: 0;
+background:
+radial-gradient(ellipse at 50% 0%, rgba(184,146,42,0.15) 0%, transparent 60%),
+radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.5) 0%, transparent 70%);
+pointer-events: none; z-index: 0;
+}
+.card {
+position: relative; z-index: 1;
+width: 100%; max-width: 780px;
+border-radius: 20px; overflow: hidden;
+box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,146,42,0.2);
+animation: fadeUp 0.6s ease both;
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* ── BANNER ── */
+.banner-wrap {
+position: relative; width: 100%;
+overflow: hidden; max-height: 280px;
+}
+.banner {
+width: 100%; display: block; object-fit: cover;
+height: 280px; filter: brightness(0.55) saturate(1.2);
+}
+.banner-overlay {
+position: absolute; inset: 0;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center; padding: 20px;
+background: linear-gradient(180deg, rgba(10,20,50,0.3) 0%, rgba(10,20,50,0.5) 100%);
+}
+.globe-icon { margin-bottom: 10px; filter: drop-shadow(0 0 12px rgba(184,146,42,0.6)); }
+.banner-lines { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.banner-lines span { display: block; width: 60px; height: 1px; }
+.banner-lines span:first-child { background: linear-gradient(90deg, transparent, #b8922a); }
+.banner-lines span:last-child { background: linear-gradient(90deg, #b8922a, transparent); }
+.banner-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(18px, 4vw, 30px); font-weight: 700; color: #fff;
+letter-spacing: 0.08em; text-align: center;
+text-shadow: 0 2px 20px rgba(0,0,0,0.8); line-height: 1.2;
+}
+.banner-title em { font-style: normal; color: #d4aa4a; }
+/* ── MAIN CONTENT ── */
+.content {
+background: var(--navy);
+border-top: 3px solid var(--gold);
+padding: 36px 44px 0;
+text-align: center;
+}
+.badge {
+display: inline-flex; align-items: center; gap: 7px;
+background: rgba(184,146,42,0.15); border: 1px solid rgba(184,146,42,0.35);
+border-radius: 20px; padding: 5px 16px; font-size: 11px; font-weight: 500;
+letter-spacing: 0.12em; text-transform: uppercase;
+color: var(--gold-light); margin-bottom: 18px;
+}
+.badge::before {
+content: ''; width: 6px; height: 6px;
+background: var(--gold); border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0%,100% { opacity:1; transform:scale(1); }
+50% { opacity:0.5; transform:scale(0.85); }
+}
+.content h2 {
+font-family: 'Playfair Display', serif;
+font-size: clamp(20px, 3.5vw, 28px); color: #fff;
+font-weight: 700; margin-bottom: 14px; letter-spacing: -0.01em;
+}
+.content > p {
+font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.6);
+font-weight: 300; max-width: 540px; margin: 0 auto 28px;
+}
+.divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(184,146,42,0.4), transparent);
+margin: 0 auto 28px; max-width: 300px;
+}
+/* ── STATS ROW ── */
+.stats {
+display: flex; justify-content: center; gap: 32px;
+margin-bottom: 32px; flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-number {
+font-family: 'Playfair Display', serif;
+font-size: 26px; font-weight: 700; color: var(--gold-light);
+}
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+/* ── TESTIMONIALS HEADING ── */
+.reviews-heading {
+font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+text-transform: uppercase; color: rgba(255,255,255,0.35);
+margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.reviews-heading::before,
+.reviews-heading::after {
+content: ''; flex: 1; max-width: 80px; height: 1px;
+background: rgba(184,146,42,0.25);
+}
+/* ── TESTIMONIALS GRID ── */
+.reviews {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+margin-bottom: 32px;
+text-align: left;
+}
+.review-card {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(184,146,42,0.15);
+border-radius: 14px;
+padding: 16px;
+transition: border-color 0.2s, transform 0.2s;
+animation: fadeUp 0.6s ease both;
+}
+.review-card:nth-child(1) { animation-delay: 0.1s; }
+.review-card:nth-child(2) { animation-delay: 0.2s; }
+.review-card:nth-child(3) { animation-delay: 0.3s; }
+.review-card:nth-child(4) { animation-delay: 0.15s; }
+.review-card:nth-child(5) { animation-delay: 0.25s; }
+.review-card:nth-child(6) { animation-delay: 0.35s; }
+.review-card:hover {
+border-color: rgba(184,146,42,0.4);
+transform: translateY(-2px);
+}
+.review-top {
+display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.avatar {
+width: 38px; height: 38px; border-radius: 50%;
+object-fit: cover; flex-shrink: 0;
+border: 2px solid rgba(184,146,42,0.3);
+}
+.reviewer-info { flex: 1; min-width: 0; }
+.reviewer-name {
+font-size: 13px; font-weight: 500; color: #fff;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reviewer-meta {
+font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px;
+}
+.stars { color: #f5a623; font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+.review-text {
+font-size: 12.5px; line-height: 1.65;
+color: rgba(255,255,255,0.6); font-weight: 300;
+}
+.verified {
+display: inline-flex; align-items: center; gap: 4px;
+font-size: 10px; color: #4caf90; margin-top: 10px;
+font-weight: 500; letter-spacing: 0.04em;
+}
+.verified svg { flex-shrink: 0; }
+/* ── CTA ── */
+.cta-wrap { padding: 0 44px 40px; text-align: center; }
+.cta-btn {
+display: inline-flex; align-items: center; gap: 10px;
+background: linear-gradient(135deg, var(--gold) 0%, #8a6a1a 100%);
+color: #fff; font-family: 'DM Sans', sans-serif;
+font-size: 15px; font-weight: 500; letter-spacing: 0.04em;
+padding: 16px 44px; border-radius: 12px; border: none;
+cursor: pointer; text-decoration: none;
+transition: all 0.25s;
+box-shadow: 0 8px 28px rgba(184,146,42,0.35);
+position: relative; overflow: hidden;
+}
+.cta-btn::before {
+content: ''; position: absolute; inset: 0;
+background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+opacity: 0; transition: opacity 0.25s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(184,146,42,0.5); }
+.cta-btn:hover::before { opacity: 1; }
+.cta-btn:active { transform: translateY(0); }
+.cta-btn svg { flex-shrink: 0; transition: transform 0.25s; }
+.cta-btn:hover svg { transform: translateX(3px); }
+.footer-note {
+margin-top: 14px; font-size: 12px;
+color: rgba(255,255,255,0.28);
+display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+.content { padding: 28px 20px 0; }
+.cta-wrap { padding: 0 20px 32px; }
+.reviews { grid-template-columns: 1fr; }
+.stats { gap: 20px; }
+.cta-btn { padding: 14px 28px; font-size: 14px; width: 100%; justify-content: center; }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+.reviews { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="card">
+<!-- BANNER -->
+<div class="banner-wrap">
+<img src="https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg"
+alt="Global Support Initiative 2026" class="banner"/>
+<div class="banner-overlay">
+<div class="globe-icon">
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+<circle cx="32" cy="32" r="22" stroke="#b8922a" stroke-width="2"/>
+<ellipse cx="32" cy="32" rx="10" ry="22" stroke="#b8922a" stroke-width="2"/>
+<line x1="10" y1="32" x2="54" y2="32" stroke="#b8922a" stroke-width="2"/>
+<line x1="14" y1="20" x2="50" y2="20" stroke="#b8922a" stroke-width="1.2"/>
+<line x1="14" y1="44" x2="50" y2="44" stroke="#b8922a" stroke-width="1.2"/>
+<ellipse cx="32" cy="32" rx="28" ry="8" stroke="#d4aa4a" stroke-width="1.5" stroke-dasharray="3 2" transform="rotate(-20 32 32)"/>
+</svg>
+</div>
+<div class="banner-lines"><span></span><span></span></div>
+<h1 class="banner-title">GLOBAL SUPPORT INITIATIVE <em>2026</em></h1>
+</div>
+</div>
+<!-- CONTENT -->
+<div class="content">
+<div class="badge">Official Application · 2026</div>
+<h2>Apply for Financial Support Today</h2>
+<div class="divider"></div>
+<p>The Global Support Initiative 2026 Program provides structured financial assistance to individuals and small businesses. Applications are reviewed based on eligibility, funding availability, and repayment commitment.</p>
+<!-- STATS -->
+<div class="stats">
+<div class="stat">
+<div class="stat-number">12,400+</div>
+<div class="stat-label">Applicants Supported</div>
+</div>
+<div class="stat">
+<div class="stat-number">94%</div>
+<div class="stat-label">Approval Satisfaction</div>
+</div>
+<div class="stat">
+<div class="stat-number">4.9 ★</div>
+<div class="stat-label">Average Rating</div>
+</div>
+</div>
+<!-- TESTIMONIALS -->
+<div class="reviews-heading">What applicants are saying</div>
+<div class="reviews">
+<!-- Review 1 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah M."/>
+<div class="reviewer-info">
+<div class="reviewer-name">Sarah M.</div>
+<div class="reviewer-meta">United States · Jan 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"I was skeptical at first but the process was so smooth. I received my approval within a week and the support changed everything for my small bakery."</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+<!-- Review 2 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="James O."/>
+<div class="reviewer-info">
+<div class="reviewer-name">James O.</div>
+<div class="reviewer-meta">Nigeria · Feb 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"Professional, fast and transparent. This program genuinely helped me launch my tech startup. Highly recommend to anyone who qualifies."</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+<!-- Review 3 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amina K."/>
+<div class="reviewer-info">
+<div class="reviewer-name">Amina K.</div>
+<div class="reviewer-meta">Kenya · Jan 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"The application was simple and the team was very responsive. I got the funding I needed to expand my tailoring business. Life-changing support!"</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+<!-- Review 4 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/men/76.jpg" alt="David R."/>
+<div class="reviewer-info">
+<div class="reviewer-name">David R.</div>
+<div class="reviewer-meta">United Kingdom · Feb 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"Excellent program. The whole process was handled with professionalism. I'd encourage every eligible person to apply — don't miss this opportunity."</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+<!-- Review 5 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/women/21.jpg" alt="Grace T."/>
+<div class="reviewer-info">
+<div class="reviewer-name">Grace T.</div>
+<div class="reviewer-meta">Ghana · Mar 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"I was approved faster than I expected. The funds helped me pay school fees for my children and restart my trading business. God bless this initiative."</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+<!-- Review 6 -->
+<div class="review-card">
+<div class="review-top">
+<img class="avatar" src="https://randomuser.me/api/portraits/men/54.jpg" alt="Carlos M."/>
+<div class="reviewer-info">
+<div class="reviewer-name">Carlos M.</div>
+<div class="reviewer-meta">Canada · Mar 2026</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<div class="review-text">"Very legitimate and well-organized. The form was easy to fill and I received updates throughout. This is a program that actually delivers on its promise."</div>
+<div class="verified">
+<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" fill="#4caf90" opacity="0.2"/><path d="M3.5 6l2 2 3-3" stroke="#4caf90" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Verified Applicant
+</div>
+</div>
+</div><!-- /reviews -->
+</div><!-- /content -->
+<!-- CTA -->
+<div class="cta-wrap">
+<a href="form.html" target="_blank" class="cta-btn">
+Start Your Application
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</a>
+<div class="footer-note">
+<svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+<rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/>
+<path d="M4.5 6.5L6 8l3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+Opens securely in a new tab &nbsp;·&nbsp; Global Support Initiative &copy; 2026
+</div>
+</div>
+</div><!-- /card -->
+</body>
+</html>
